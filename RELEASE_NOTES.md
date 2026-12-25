@@ -42,6 +42,8 @@ renames **Unreleased** to the version and date, and starts a new empty
 
 ### Added
 
+- gpui_platform_linux: Touchpad scrolling on Wayland keeps its momentum when the fingers lift, matching Chromium.
+
 ### Changed
 
 ### Fixed

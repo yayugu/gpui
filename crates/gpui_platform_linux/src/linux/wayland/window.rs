@@ -947,6 +947,10 @@ impl WaylandWindowStatePtr {
         state.children.insert(child, blocking);
     }
 
+    pub fn content_size(&self) -> Size<Pixels> {
+        self.state.borrow().bounds.size
+    }
+
     pub fn is_blocked(&self) -> bool {
         let state = self.state.borrow();
         state.children.values().any(|&blocking| blocking)
