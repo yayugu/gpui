@@ -2838,14 +2838,17 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
 
                 if state.scroll_event_received {
                     state.scroll_event_received = false;
-                    if let Some((time, delta)) =
-                        finger_scroll_time.zip(state.continuous_scroll_delta)
-                    {
+                    // Chromium maps 10 finger axis units to 120 pixels rather than 30.
+                    // Apply the same factor to the velocity samples and the delivered event.
+                    let mut continuous = state.continuous_scroll_delta.take();
+                    if is_finger && let Some(delta) = &mut continuous {
+                        *delta *= 4.0;
+                    }
+                    if let Some((time, delta)) = finger_scroll_time.zip(continuous) {
                         state.scroll_momentum.record_scroll(time, delta);
                     } else {
                         state.scroll_momentum.reset();
                     }
-                    let continuous = state.continuous_scroll_delta.take();
                     let discrete = state.discrete_scroll_delta.take();
                     if let Some(continuous) = continuous {
                         if let Some(window) = state.mouse_focused_window.clone() {

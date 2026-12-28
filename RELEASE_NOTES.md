@@ -46,6 +46,8 @@ renames **Unreleased** to the version and date, and starts a new empty
 
 ### Changed
 
+- gpui_platform_linux: Touchpad scrolling on Wayland is four times faster, matching Chromium. Mouse wheels are unchanged.
+
 ### Fixed
 
 - gpui: `#[gpui::bench]`, `bench_group!`, and `bench_main!` reach Criterion through gpui, so a benchmark crate no longer needs its own `criterion` dependency to use them. ([#286](https://github.com/zed-industries/gpui/pull/286))
